@@ -61,6 +61,15 @@ select{font:inherit;font-weight:500;color:var(--ink);background:var(--white);bor
 .strip i{height:1.9rem;background:#2E4275}
 .strip i.on{background:var(--mint)}
 .price{font-size:1.5rem;font-weight:700;white-space:nowrap;text-align:right}
+.list h3{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem .6rem}
+.tag{padding:.05rem .5rem;border-radius:3px;background:var(--lamp);color:var(--ink);font-size:.9rem;font-weight:600;vertical-align:.1rem}
+.list details{grid-column:1/-1}
+.list summary{cursor:pointer;font-weight:600;text-decoration:underline;text-underline-offset:.25em;padding-block:.6rem;width:fit-content}
+.list dl{margin:.8rem 0 1.2rem;display:grid;gap:.9rem;max-width:46rem}
+.list dl div{display:grid;grid-template-columns:12rem 1fr;gap:.2rem 1.5rem}
+.list dt{font-weight:600}.list dd{margin:0;color:#D5DFF2}
+.copy{font:inherit;font-weight:600;min-height:44px;padding:.4rem 1rem;border:0;border-radius:4px;background:var(--lamp);color:var(--ink);cursor:pointer}
+.done{margin-left:1rem}
 .trust{display:grid;grid-template-columns:1fr 1.25fr;gap:3.5rem}
 .facts{display:grid;gap:1.7rem}
 .facts p{color:var(--soft);margin-top:.3rem;max-width:38rem}
@@ -75,6 +84,7 @@ footer p{max-width:48rem}
  .hero-grid{gap:0}.pitch{padding-block:1.5rem 2rem}
  .paths,.trust{gap:2.5rem}
  .list li{grid-template-columns:1fr auto}
+ .list dl div{grid-template-columns:1fr}.done{display:block;margin:.7rem 0 0}
  .strip{grid-column:1/-1;grid-row:2;width:100%;max-width:none}
  .planner label{flex:1 1 9rem}select{width:100%;min-width:0}
 }
@@ -148,7 +158,7 @@ full:"{m} à combler. À 900 $ de loyer, un sous-locataire t'évite de payer {c}
 one:"1 mois",many:"{n} mois",house:"Un triplex montréalais : ses douze fenêtres sont les douze mois du bail, de juillet à juin.",
 how:"Comment ça va marcher",a:"Tu pars",a1:"Connecte-toi avec ton courriel étudiant.",a2:"Publie ton logement : photos, quartier, loyer et dates.",a3:"Discute avec les étudiants intéressés et choisis à qui tu passes tes clés.",
 b:"Tu arrives",b1:"Connecte-toi avec le courriel de ton université, même à l'étranger.",b2:"Cherche par campus et par dates de semestre.",b3:"Écris directement à l'étudiant et demande une visite, sur place ou en vidéo.",
-ex:"À quoi ressembleront les annonces",exp:"Ces trois logements sont des exemples inventés. Les cases claires montrent les mois libres, de juillet à juin.",all:"Tous",mo:"par mois",
+ex:"À quoi ressembleront les annonces",exp:"Ces trois logements sont inventés. Ouvre-les pour voir ce qu'une bonne annonce contient, puis copie le modèle pour écrire la tienne. Les cases claires montrent les mois libres, de juillet à juin.",tag:"Exemple",see:"Voir l'annonce modèle",copy:"Copier ce modèle",ok:"Modèle copié. Remplace les détails par les tiens.",ko:"La copie n'a pas marché. Sélectionne le texte de l'annonce.",all:"Tous",mo:"par mois",
 tr:"Entre étudiants, et clair sur les limites",t1:"Réservé aux étudiants",t1p:"Chaque compte sera lié à un courriel universitaire ou, pour les nouveaux arrivants, à une preuve d'admission.",
 t2:"Ce que nous ne vérifions pas",t2p:"Semestra met les gens en relation, mais n'inspecte pas les logements et ne signe pas les ententes. Visite toujours avant d'envoyer de l'argent.",
 t3:"Ton propriétaire doit être avisé",t3p:"Au Québec, il a 15 jours pour répondre à ton avis et ne peut refuser sans motif sérieux. Sous-louer pour faire un profit est interdit.",tal:"Voir le Tribunal administratif du logement",
@@ -165,7 +175,7 @@ full:"{m} to fill. At $900 rent, a subletter saves you from paying {c} for an em
 one:"1 month",many:"{n} months",house:"A Montréal triplex: its twelve windows are the twelve months of the lease, July to June.",
 how:"How it will work",a:"You're leaving",a1:"Sign in with your student email.",a2:"Post your place: photos, neighbourhood, rent and dates.",a3:"Chat with interested students and choose who gets your keys.",
 b:"You're arriving",b1:"Sign in with your university email, even from abroad.",b2:"Search by campus and semester dates.",b3:"Message the student directly and ask for a visit, in person or by video.",
-ex:"What listings will look like",exp:"These three places are made-up examples. Light squares show the months available, July to June.",all:"All",mo:"per month",
+ex:"What listings will look like",exp:"These three places are made up. Open them to see what a good listing contains, then copy the template to write yours. Light squares show the months available, July to June.",tag:"Example",see:"View the sample listing",copy:"Copy this template",ok:"Template copied. Replace the details with yours.",ko:"Copying didn't work. Select the listing text instead.",all:"All",mo:"per month",
 tr:"Student to student, and clear about the limits",t1:"Students only",t1p:"Every account will be tied to a university email or, for new arrivals, proof of admission.",
 t2:"What we don't check",t2p:"Semestra connects people, but does not inspect homes or sign agreements. Always visit before you send money.",
 t3:"Your landlord must be notified",t3p:"In Québec, they have 15 days to answer your notice and need a serious reason to refuse. Subletting for profit is not allowed.",tal:"Visit the Tribunal administratif du logement",
@@ -174,9 +184,15 @@ foot:"Semestra is an independent project, not affiliated with the universities n
 mon:["January","February","March","April","May","June","July","August","September","October","November","December"],
 sh:["Jan","Feb","Mar","Apr","May","June","July","Aug","Sep","Oct","Nov","Dec"]}};
 // Position 0 = juillet, 11 = juin (bail québécois typique)
-var L=[{c:"udem",p:820,s:6,e:10,fr:["Côte-des-Neiges","3½ meublé, à pied de l'UdeM"],en:["Côte-des-Neiges","Furnished 3½, walk to UdeM"]},
-{c:"mcgill",p:750,s:2,e:6,fr:["Plateau-Mont-Royal","Chambre dans un 5½, deux colocs"],en:["Plateau-Mont-Royal","Room in a 5½, two roommates"]},
-{c:"udem",p:690,s:10,e:12,fr:["Outremont","Studio meublé, pour l'été"],en:["Outremont","Furnished studio for the summer"]}];
+var L=[{c:"udem",p:820,s:6,e:10,
+fr:["Côte-des-Neiges","3½ meublé, à pied de l'UdeM",[["Le logement","Petit 3½ lumineux au 2e étage, chambre fermée avec lit double et bureau. Cuisine équipée, buanderie au sous-sol."],["Inclus dans le loyer","Meubles, chauffage, électricité et internet."],["Autour","12 minutes à pied de l'UdeM, métro à 5 minutes, épicerie au coin."],["La vie sur place","Logement entier, sans coloc. Non-fumeur, pas d'animaux."],["Visite","En personne avant mon départ, ou en vidéo."]]],
+en:["Côte-des-Neiges","Furnished 3½, walk to UdeM",[["The place","Small, bright 3½ on the 2nd floor, separate bedroom with a double bed and a desk. Equipped kitchen, laundry in the basement."],["Included in the rent","Furniture, heating, electricity and internet."],["Nearby","12-minute walk to UdeM, metro 5 minutes away, grocery store on the corner."],["Living there","Entire place, no roommates. Non-smoking, no pets."],["Visit","In person before I leave, or by video."]]]},
+{c:"mcgill",p:750,s:2,e:6,
+fr:["Plateau-Mont-Royal","Chambre dans un 5½, deux colocs",[["Le logement","Chambre meublée dans un 5½ partagé. Salon, balcon et salle de bain en commun."],["Inclus dans le loyer","Meubles, internet et chauffage. Électricité à partager, environ 20 $ par mois."],["Autour","20 minutes à pied de McGill, autobus devant la porte."],["La vie sur place","Deux colocs étudiants, calmes en semaine. Soupers communs de temps en temps. Un chat."],["Visite","Appel vidéo avec les deux colocs, pour voir si ça clique."]]],
+en:["Plateau-Mont-Royal","Room in a 5½, two roommates",[["The place","Furnished room in a shared 5½. Shared living room, balcony and bathroom."],["Included in the rent","Furniture, internet and heating. Electricity is split, about $20 a month."],["Nearby","20-minute walk to McGill, bus stop at the door."],["Living there","Two student roommates, quiet on weekdays. Shared dinners now and then. One cat."],["Visit","Video call with both roommates, to see if it clicks."]]]},
+{c:"udem",p:690,s:10,e:12,
+fr:["Outremont","Studio meublé, pour l'été",[["Le logement","Studio de 2½ au demi-sous-sol, frais en été. Lit simple, bureau, cuisinette et douche."],["Inclus dans le loyer","Meubles, électricité, eau chaude et internet."],["Autour","15 minutes à vélo de HEC, parc à 3 minutes, métro à 8 minutes."],["La vie sur place","Seul dans le logement. Immeuble tranquille, vélo rangé à l'intérieur."],["Visite","En personne les fins de semaine, ou en vidéo."]]],
+en:["Outremont","Furnished studio for the summer",[["The place","2½ studio on the garden level, cool in summer. Single bed, desk, kitchenette and shower."],["Included in the rent","Furniture, electricity, hot water and internet."],["Nearby","15 minutes by bike to HEC, park 3 minutes away, metro 8 minutes away."],["Living there","You have the place to yourself. Quiet building, indoor bike storage."],["Visit","In person on weekends, or by video."]]]}];
 var $=function(id){return document.getElementById(id)},lang="fr",timer,from=6,to=10,filter="all";
 try{lang=localStorage.getItem("semestra-lang")||"fr"}catch(e){}
 var q=new URLSearchParams(location.search).get("lang");if(T[q])lang=q;if(!T[lang])lang="fr";
@@ -192,9 +208,9 @@ function paint(c){document.querySelectorAll(".glass").forEach(function(g,i){g.se
 function say(k){var t=T[lang],n=to-from;$("result").textContent=t[k].replace("{m}",n==1?t.one:t.many.replace("{n}",n)).replace("{c}",money(n*900))}
 function play(anim){clearTimeout(timer);if(anim&&!matchMedia("(prefers-reduced-motion: reduce)").matches){paint("#14264F");say("full");timer=setTimeout(function(){paint("#8FDCC0")},1300)}else{paint("#8FDCC0");say("full")}}
 function options(){var t=T[lang],a="",b="";for(var i=0;i<12;i++)a+='<option value="'+i+'">'+t.mon[cal(i)]+"</option>";for(i=from+1;i<=12;i++)b+='<option value="'+i+'">'+t.mon[cal(i)]+"</option>";$("from").innerHTML=a;$("to").innerHTML=b;$("from").value=from;$("to").value=to}
-function list(){var t=T[lang];$("list").innerHTML=L.map(function(l){var s="";for(var i=0;i<12;i++)s+='<i class="'+(i>=l.s&&i<l.e?"on":"")+'"></i>';
+function list(){var t=T[lang];$("list").innerHTML=L.map(function(l,k){var s="";for(var i=0;i<12;i++)s+='<i class="'+(i>=l.s&&i<l.e?"on":"")+'"></i>';
 var d=t.mon[cal(l.s)]+(lang=="fr"?" à ":" to ")+(lang=="fr"?t.mon[cal(l.e-1)].toLowerCase():t.mon[cal(l.e-1)]);
-return '<li'+(filter!="all"&&filter!=l.c?" hidden":"")+'><div><h3>'+l[lang][0]+"</h3><p>"+l[lang][1]+"<br>"+d+'</p></div><div class="strip" aria-hidden="true">'+s+'</div><div class="price">'+money(l.p)+'<p style="font-size:1rem;font-weight:400">'+t.mo+"</p></div></li>"}).join("")}
+return '<li'+(filter!="all"&&filter!=l.c?" hidden":"")+'><div><h3>'+l[lang][0]+' <span class="tag">'+t.tag+"</span></h3><p>"+l[lang][1]+"<br>"+d+'</p></div><div class="strip" aria-hidden="true">'+s+'</div><div class="price">'+money(l.p)+'<p style="font-size:1rem;font-weight:400">'+t.mo+'</p></div><details><summary>'+t.see+'</summary><dl>'+l[lang][2].map(function(x){return "<div><dt>"+x[0]+"</dt><dd>"+x[1]+"</dd></div>"}).join("")+'</dl><button type="button" class="copy" data-i="'+k+'">'+t.copy+'</button><span class="done" role="status"></span></details></li>'}).join("")}
 function render(){var t=T[lang];document.documentElement.lang=lang;document.title=t.title;
 document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.dataset.t]});
 $("lang").textContent=t.sw;$("lang").lang=t.swl;$("house").setAttribute("aria-label",t.house);
@@ -205,6 +221,10 @@ $("lang").onclick=function(){lang=lang=="fr"?"en":"fr";try{localStorage.setItem(
 $("from").onchange=function(){from=+this.value;if(to<=from)to=Math.min(12,from+4);options();play(true)};
 $("to").onchange=function(){to=+this.value;play(true)};
 $("filters").onclick=function(e){var b=e.target.closest("button");if(!b)return;filter=b.dataset.f;this.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x==b)});list()};
+$("list").onclick=function(e){var b=e.target.closest(".copy");if(!b)return;var t=T[lang],l=L[+b.dataset.i],x=l[lang],o=b.nextElementSibling;
+var d=t.mon[cal(l.s)]+(lang=="fr"?" à ":" to ")+(lang=="fr"?t.mon[cal(l.e-1)].toLowerCase():t.mon[cal(l.e-1)]);
+var txt=x[1]+", "+x[0]+"\n"+d+", "+money(l.p)+" "+t.mo+"\n\n"+x[2].map(function(y){return y[0]+(lang=="fr"?" : ":": ")+y[1]}).join("\n");
+var no=function(){o.textContent=t.ko};try{navigator.clipboard.writeText(txt).then(function(){o.textContent=t.ok},no)}catch(z){no()}};
 render();play(true);
 </script>
 </body>
